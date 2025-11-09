@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 4 Colores</title>
+</head>
+<body>
+    <h1>Colores y Efectos con el Teclado</h1>
+
+    <div id="azul" style="width: 200px; height: 200px; background-color: blue; margin: 10px; display: inline-block;"></div>
+    <div id="rojo" style="width: 200px; height: 200px; background-color: red; margin: 10px; display: inline-block;"></div>
+    <div id="verde" style="width: 200px; height: 200px; background-color: green; margin: 10px; display: inline-block;"></div>
+    <div id="amarillo" style="width: 200px; height: 200px; background-color: yellow; margin: 10px; display: inline-block;"></div>
+
+    <hr>
+
+    <div id="key" style="width: 200px; height: 200px; background-color: white; border: 1px solid black; margin: 10px;">
+        Presiona A, S o D.
+    </div>
+
+    <script>
+       
+        const ids = ["azul", "rojo", "verde", "amarillo"];
+
+        const cambiarANegro = (event) => {
+            event.target.style.backgroundColor = 'black';
+        };
+
+        
+        ids.forEach(id => {
+            const div = document.getElementById(id);
+            if (div) {
+                
+                div.addEventListener('click', cambiarANegro);
+            }
+        });
+
+        
+        let colorGlobal = ""; 
+
+        const keyDiv = document.getElementById("key");
+        const body = document.body;
+
+        document.addEventListener('keydown', function (event) {
+            
+            
+            if (event.key === 'a') {
+                colorGlobal = 'pink'; 
+                keyDiv.style.backgroundColor = colorGlobal;
+                keyDiv.textContent = `Color: Rosado (a)`;
+            } else if (event.key === 's') {
+                colorGlobal = 'orange'; 
+                keyDiv.style.backgroundColor = colorGlobal;
+                keyDiv.textContent = `Color: Naranjo (s)`;
+            } else if (event.key === 'd') {
+                colorGlobal = 'lightblue'; 
+                keyDiv.style.backgroundColor = colorGlobal;
+                keyDiv.textContent = `Color: Celeste (d)`;
+            } 
+            
+            
+            else if (event.key === 'q') {
+                crearNuevoDiv('purple'); 
+            } else if (event.key === 'w') {
+                crearNuevoDiv('gray'); 
+            } else if (event.key === 'e') {
+                crearNuevoDiv('brown'); 
+            }
+        });
+
+        function crearNuevoDiv(color) {
+            const nuevoDiv = document.createElement('div');
+            nuevoDiv.style.width = '200px';
+            nuevoDiv.style.height = '200px';
+            nuevoDiv.style.backgroundColor = color;
+            nuevoDiv.style.border = '1px solid black';
+            nuevoDiv.style.margin = '10px';
+            nuevoDiv.style.display = 'inline-block';
+            nuevoDiv.textContent = `Nuevo (${color})`;
+            
+            body.appendChild(nuevoDiv);
+        }
+    </script>
+</body>
+</html>
